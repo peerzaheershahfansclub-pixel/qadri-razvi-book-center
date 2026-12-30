@@ -233,6 +233,25 @@ pdfjsLib.getDocument({url:u,isEvalSupported:false}).promise.then(function(d){doc
 $("pn").onclick=function(){if(doc&&pg<doc.numPages){pg++;draw()}};$("pp").onclick=function(){if(doc&&pg>1){pg--;draw()}};
 $("pi").onclick=function(){if(doc){sc+=.25;draw()}};$("po").onclick=function(){if(doc&&sc>.5){sc-=.25;draw()}};
 $("pf").onclick=function(){if($("rd").requestFullscreen)$("rd").requestFullscreen()};$("px").onclick=function(){$("rd").style.display="none"};
+</script><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+</style>
+<script>
+books[3].name = "ہر سانس عبادت";
+books[4].name = "سیادت بنی ہاشم";
+books[4].price = "1260";
+$("pdf").innerHTML = '<h2>پی ڈی ایف کتابیں</h2><div class="g">' + [0,1,2,3].map(card).join("") + '</div>';
+document.querySelector("#home .wrap .g").innerHTML = card(4);
+function saleList() {
+  var q = $("s").value, f = $("f").value;
+  $("list").innerHTML = books.map(function (b, i) {
+    var kind = f == "pdf" ? b.pdf : !b.pdf;
+    return b.name.includes(q) && kind ? card(i) : "";
+  }).join("");
+}
+$("s").oninput = $("f").onchange = saleList;
+saleList();
+window.show();
 </script>
 </body>
 </html>
