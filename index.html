@@ -178,14 +178,17 @@ window.readPdf=function(i){location.href=books[i].pdf};
 /* ===== کتابوں کی معلومات: خالی جگہ "" میں خود لکھیں، خالی چیز ویب سائٹ پر نظر نہیں آئے گی ===== */
 var A="پیر ظہیر شاہ ہاشمی";
 function B(name,pdf,cover){return {name:name,pdf:pdf,cover:cover||"",author:A,price:"",cat:"",about:"",pages:"",lang:"",size:"",year:"",stock:"",isNew:false}}
-var books=[B("اشکِ ندامت","pdf/book (1).pdf"),B("مدنی دلبر","pdf/book (2).pdf"),B("ندائے یارسول اللہ","pdf/book (3).pdf"),B("ہر سانس عبادت","pdf/book (4).pdf"),B("سیادت بنی ہاشم","","books/cover.jpg")];
-books[4].price="1260";
+var books=[B("اشکِ ندامت","pdf/book (1).pdf"),B("مدنی دلبر","pdf/book (2).pdf","pdf/cover (2).jpg"),B("ندائے یارسول اللہ","pdf/book (3).pdf","pdf/cover (3).jpg"),B("ہر سانس عبادت","pdf/book (4).pdf","pdf/cover (4).jpg"),B("بڑھاپے کی لاٹھی","pdf/book (5).pdf","pdf/cover (5).jpg"),
+B("سیادت بنی ہاشم","","books/cover.jpg"),B("خطیبِ کربلا (دو جلدیں)","","books/cover2.jpg"),B("خطباتِ محافل","","books/cover3.jpg")];
+books[5].price="1250";books[6].price="1560";books[7].price="700";
+var PDFS=[0,1,2,3,4],SALE=[5,6,7];
+function cover(i){var b=books[i];return b.cover?'<img loading="lazy" src="'+b.cover+'" alt="'+b.name+'">':'<div class="bk c'+i+'"><span>'+b.name+'</span><small>پیر ظہیر شاہ ہاشمی</small></div>'}
 var kalam=[ /* {title:"عنوان",text:`کلام`}, */ ];
 /* تصویر نمبر لکھیں، مثلاً "خطابات":[3,4] */
 var cats={"خطابات":[],"جلسے":[],"محافل":[],"یادگار لمحات":[]};
 var WA="923457677175",$=function(i){return document.getElementById(i)},main=document.createElement("div");
 main.className="page wrap";main.id="dyn";document.querySelector("footer").before(main);
-function card(i){var b=books[i];if(b.pdf)return "";return '<a class="card2" href="#book-'+i+'">'+(b.cover?'<img src="'+b.cover+'" alt="">':'📗<br>')+'<b>'+b.name+'</b><br>'+b.author+(b.price?'<br>'+b.price+' روپے':'')+(b.about?'<br>'+b.about:'')+'</a>'}
+function card(i){var b=books[i];if(b.pdf)return "";return '<a class="card2" href="#book-'+i+'">'+cover(i)+'<b>'+b.name+'</b><br>'+b.author+(b.price?'<br>'+b.price+' روپے':'')+(b.about?'<br>'+b.about:'')+'</a>'}
 function share(){return '<button class="b" onclick="share()">شیئر کریں</button>'}
 window.share=function(){if(navigator.share)navigator.share({url:location.href});else open("https://wa.me/?text="+encodeURIComponent(location.href))};
 window.order=function(i){var b=books[i];open("https://wa.me/"+WA+"?text="+encodeURIComponent("السلام علیکم، آرڈر:\nکتاب: "+b.name+"\nتعداد: "+$("q").value+"\nقیمت: "+(b.price?b.price+" روپے":"بتا دیں")))};
@@ -194,24 +197,24 @@ function book(i){var b=books[i],n=books.length,h=back+'<h2>'+b.name+'</h2>'+(b.c
 [["about","تعارف"],["price","قیمت"],["pages","صفحات"],["lang","زبان"],["size","سائز"],["year","سنِ اشاعت"],["stock","دستیابی"]].forEach(function(f){if(b[f[0]])h+='<p>'+f[1]+': '+b[f[0]]+'</p>'});
 if(b.pdf)h+='<a class="b" href="'+b.pdf+'">Read Online</a><a class="b" href="'+b.pdf+'" download>PDF ڈاؤن لوڈ</a>';
 h+='<p>تعداد <input class="in" id="q" type="number" min="1" value="1" style="width:80px"></p><button class="b" onclick="order('+i+')">WhatsApp آرڈر</button>'+share();
-if(!b.pdf)h+='<h3>کتاب کے چند صفحات</h3>';return h}
-var shop=$("books");shop.innerHTML='<h2>کتابیں</h2><input class="in" id="s" placeholder="کتاب تلاش کریں"><select class="in" id="f"><option value="">برائے فروخت</option></select><div class="g" id="list"></div><h3>کتاب کے صفحات</h3><div id="pages"></div>';
+if(i==5)h+='<h3>کتاب کے چند صفحات</h3>';return h}
+var shop=$("books");shop.innerHTML='<h2>کتابیں</h2><input class="in" id="s" placeholder="کتاب تلاش کریں"><select class="in" id="f"><option value="">برائے فروخت</option></select><div class="g" id="list"></div><h3>سیادت بنی ہاشم کے صفحات</h3><div id="pages"></div>';
 books.forEach(function(b){if(b.cat)$("f").add(new Option(b.cat,b.cat))});
 function list(){var q=$("s").value,f=$("f").value;$("list").innerHTML=books.map(function(b,i){var ok=b.name.includes(q)&&((!f&&!b.pdf)||(f=="pdf"?b.pdf:f=="sale"?!b.pdf:b.cat==f));return ok?card(i):""}).join("")}
 $("s").oninput=$("f").onchange=list;list();
-function pdfList(){$("pdf").innerHTML='<h2>پی ڈی ایف کتابیں</h2><div class="g">'+[0,1,2,3].map(function(i){var b=books[i];return '<div class="card2"><div class="bk c'+i+'"><span>'+b.name+'</span><small>پیر ظہیر شاہ ہاشمی</small></div><h3>'+b.name+'</h3><button class="b" onclick="readPdf('+i+')">آن لائن پڑھیں</button><a class="b" href="'+b.pdf+'" download>Download</a></div>'}).join("")+'</div>'}
+function pdfList(){$("pdf").innerHTML='<h2>پی ڈی ایف کتابیں</h2><div class="g">'+PDFS.map(function(i){var b=books[i];return '<div class="card2">'+cover(i)+'<h3>'+b.name+'</h3><a class="b" href="'+b.pdf+'">Read Online</a><a class="b" href="'+b.pdf+'" download>Download</a></div>'}).join("")+'</div>'}
 pdfList();
-if(location.protocol!="file:")books.slice(0,4).forEach(function(b,i){fetch(b.pdf,{method:"HEAD"}).then(function(r){if(!r.ok){b.pdf="pdf/book"+(i+1)+".pdf";pdfList()}})});
+if(location.protocol!="file:")books.slice(0,5).forEach(function(b,i){fetch(b.pdf,{method:"HEAD"}).then(function(r){if(!r.ok){b.pdf="pdf/book"+(i+1)+".pdf";pdfList()}})});
 (function page(n){if(n>60)return;var m=new Image(),t=["books/"+n+".jpg","books/page ("+n+").jpg"],k=0;m.onload=function(){$("pages").appendChild(m);page(n+1)};m.onerror=function(){if(++k<t.length)m.src=t[k]};m.src=t[0]})(1);
 $("poetry").innerHTML='<h2>شاعری و کلام</h2>'+(kalam.map(function(k,i){return '<a class="box" href="#kalam-'+i+'">'+k.title+'</a>'}).join("")||'<div class="box">کلام جلد شامل کیا جائے گا</div>');
 var fresh=books.map(function(b,i){return b.isNew?card(i):""}).join("");
-document.querySelector("#home .wrap").insertAdjacentHTML("beforeend",'<h2>نمایاں کتابیں</h2><div class="g">'+[4].map(card).join("")+[0,1,2,3].map(function(i){return '<a class="card2" href="#pdf"><div class="bk c'+i+'"><span>'+books[i].name+'</span><small>'+A+'</small></div></a>'}).join("")+'</div>'+(fresh?'<h2>نئی اشاعتیں</h2><div class="g">'+fresh+'</div>':'')+
+document.querySelector("#home .wrap").insertAdjacentHTML("beforeend",'<h2>کتابیں برائے فروخت</h2><div class="g">'+SALE.map(card).join("")+'</div><h2>پی ڈی ایف لائبریری</h2><div class="g">'+PDFS.map(function(i){return '<a class="card2" href="#pdf">'+cover(i)+'<b>'+books[i].name+'</b></a>'}).join("")+'</div>'+(fresh?'<h2>نئی اشاعتیں</h2><div class="g">'+fresh+'</div>':'')+
 '<div class="box"><h3>YouTube</h3><a class="b" target="_blank" href="https://youtube.com/@aaqibqadririzwi">Subscribe کریں</a></div><div class="box"><h3>TikTok</h3><p>20,000 سے زائد فالوورز</p><a class="b" target="_blank" href="https://www.tiktok.com/@razvimediachannel">Follow کریں</a></div><a class="b" href="#tribute">خراجِ تحسین</a>');
 var m=$("menu");m.setAttribute("translate","no");m.insertAdjacentHTML("beforeend",'<a href="#tribute">Tribute</a><a href="#contact">Contact</a>');
 document.querySelector("footer").id="contact";
 window.show=function(){var h=location.hash.slice(1)||"home",t=h.split("-"),i=+t[1],id=h;
 if(h=="contact"){id="home"}
-if(t[0]=="book"&&books[i]){main.innerHTML=book(i);id="dyn";if(!books[i].pdf)main.appendChild($("pages"))}
+if(t[0]=="book"&&books[i]){main.innerHTML=book(i);id="dyn";if(i==5)main.appendChild($("pages"))}
 else if($("pages").parentNode==main)shop.appendChild($("pages"));
 if(t[0]=="kalam"&&kalam[i]){main.innerHTML=back+'<h2>'+kalam[i].title+'</h2><div class="box" style="white-space:pre-line">'+kalam[i].text+'</div>'+share();id="dyn"}
 if(h=="tribute"){main.innerHTML=back+'<h2>خراجِ تحسین</h2><div class="box">یہ ویب سائٹ مرشدِ پاک پیر ظہیر شاہ ہاشمی کی خدمت میں عقیدت و محبت کا ایک تحفہ ہے، تاکہ آپ کی تصانیف، کلام اور پیغام زیادہ سے زیادہ لوگوں تک پہنچے۔ اللہ تعالیٰ آپ کا سایہ ہم پر سلامت رکھے۔ آمین</div>';id="dyn"}

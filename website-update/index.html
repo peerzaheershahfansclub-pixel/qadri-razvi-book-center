@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qadri Razvi Book Center</title>
+<meta name="description" content="قادری رضوی بک سینٹر: پیر ظہیر شاہ ہاشمی کی کتابیں، کلام اور تصاویر">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Naskh Arabic',serif;background:#fbf8f0;color:#24302b;line-height:2.1;text-align:center}
+a{text-decoration:none;color:inherit}
+h1,h2,h3,summary{font-family:Gulzar,serif;font-weight:400;line-height:2}
+.en{font-family:Cinzel,serif;font-weight:700;direction:ltr;color:#e8cc7a}
+header{position:sticky;top:0;z-index:5;background:#0b3d2e;border-bottom:3px solid #c9a44c;display:flex;justify-content:space-between;align-items:center;padding:12px 4%}
+button{font-size:24px;background:none;border:1px solid #c9a44c;border-radius:8px;color:#e8cc7a;padding:0 12px}
+#menu{display:none;position:fixed;top:0;left:0;width:260px;height:100%;background:#072a20;color:#fff;z-index:9;padding:25px;direction:ltr;text-align:left;font-family:Cinzel,serif}
+#menu a{display:block;padding:10px;border-bottom:1px solid #fff2}
+.page{display:none}.page.show{display:block}
+.hero{background:linear-gradient(160deg,#072a20,#135c44);color:#fff;padding:50px 20px}
+.logo{width:70%;max-width:300px;border-radius:50%;background:#fff;border:6px solid #c9a44c}
+.wrap{max-width:900px;margin:auto;padding:40px 18px}
+h2{color:#0b3d2e;font-size:32px}
+h3{color:#0b3d2e;font-size:24px;border-bottom:2px solid #c9a44c}
+.photo{width:100%;max-width:420px;border:6px solid #c9a44c;border-radius:16px}
+.box{background:#fff;border-radius:14px;border-top:5px solid #c9a44c;padding:22px;margin:15px 0;box-shadow:0 6px 18px #0001;display:block}
+.bio{text-align:right;font-size:19px}
+summary{cursor:pointer;font-size:24px;color:#0b3d2e}
+.gallery img{width:100%;max-width:420px;border-radius:10px;margin:8px}
+.btn{display:inline-block;background:#c9a44c;color:#072a20;font-weight:700;padding:4px 28px;border-radius:30px;margin:8px}
+footer{background:#072a20;color:#fff;padding:30px 12px}
+footer a{display:block}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cards a{background:linear-gradient(150deg,#0b3d2e,#146048);color:#fff;border:1px solid #c9a44c;border-radius:12px;padding:20px 8px;font-weight:700;font-size:18px}
+.cards a:before{content:"";display:block;width:36px;height:3px;background:#e8cc7a;margin:0 auto 10px}
+#gallery,#pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:8px}
+.gallery #gallery img,.gallery #pages img{width:100%;height:110px;object-fit:cover;object-position:top;margin:0;border-radius:6px;cursor:pointer}
+#big{display:none;position:fixed;inset:0;z-index:20;background:#000e;align-items:center;justify-content:center;cursor:pointer}
+#big img{max-width:95%;max-height:92%}
+</style>
+</head>
+<body>
+<header>
+<a class="en" href="#home">QADRI RAZVI BOOK CENTER</a>
+<button onclick="menu.style.display='block'">☰</button>
+</header>
+<div id="menu">
+<button onclick="menu.style.display='none'">✕</button>
+<a href="#home">Home</a><a href="#photos">Photos</a><a href="#poetry">Poetry</a><a href="#books">Books for Sale</a><a href="#pdf">PDF Books</a>
+</div>
+
+<section class="page" id="home">
+<div class="hero"><img class="logo" src="logo.png" onerror="this.onerror=null;this.src='logo.jpg'" alt="لوگو"><h1 class="en">QADRI RAZVI<br>BOOK CENTER</h1></div>
+<div class="wrap">
+<img class="photo" src="images/photo (7).jpg" alt="پیر صاحب">
+<h2>پیر ظہیر شاہ ہاشمی</h2>
+<details class="box"><summary>حالاتِ زندگی پڑھیں</summary>
+<div class="bio">
+<h3>شاہ صاحب کا تعارف</h3>
+<p><b>حضرت علامہ پیر ظہیر شاہ الہاشمی القادری زید شرفہ</b></p>
+<p>بِسْمِ اللّٰہِ الرَّحْمٰنِ الرَّحِیْمِ</p>
+<p>اللہ رب العزت کا یہ خاص فضل و کرم رہا ہے کہ وہ ہر دور میں امتِ مسلمہ کی دینی و روحانی رہنمائی کے لیے ایسے نفوسِ قدسیہ اور علمائے ربانیین کو پیدا فرماتا رہا ہے جنہوں نے اپنے علم و عمل، اخلاص و للّٰہیت اور کردار و گفتار سے دین کی شمع فروزاں رکھی اور امت کو زندگی کے مختلف شعبوں میں رہنمائی فراہم کی۔</p>
+<p>انہی پاکیزہ سیرت ہستیوں میں ایک قابلِ قدر نام راقم الحروف کے مشفق، پیکرِ اخلاص و محبت، شاعر و ادیب اور خطیبِ دل پذیر، حضرت علامہ مولانا پیر ظہیر شاہ الہاشمی القادری دامت برکاتہم العالیہ کا ہے، جن کی علمی و ادبی ذوق مندی، دل نشیں خطابت اور عوام و خواص میں مقبولیت نے انہیں ایک منفرد شناخت اور نمایاں مقام عطا کیا ہے۔</p>
+<p>قبلہ شاہ صاحب کی شخصیت حسنِ اخلاق، علم و فضل، عجز و انکسار اور محبت و شفقت کا حسین امتزاج ہے۔ آپ کی طبیعت میں ملنساری، مزاج میں خوش گواری، گفتگو میں شائستگی اور اندازِ بیان میں دل آویزی پائی جاتی ہے۔ بڑوں کا ادب و احترام، چھوٹوں پر شفقت و مہربانی، مریدوں کے ساتھ خلوص و اپنائیت اور ضرورت مندوں کے لیے ہمدردی و غم گساری آپ کے اوصافِ حمیدہ میں نمایاں ہیں۔ صاف گوئی، خوش خلقی اور حسنِ سیرت آپ کی شخصیت کو مزید نکھارتے ہیں۔</p>
+<p>بلاشبہ، آپ کی ذاتِ گرامی علم و عرفان، اخلاص و محبت اور اخلاق و کردار کی ان خوبیوں کا حسین نمونہ ہے جو ایک عالمِ ربانی اور شیخِ طریقت کو حقیقی معنوں میں ممتاز بناتی ہیں۔</p>
+
+<h3>پیدائش</h3>
+<p>حضرت علامہ پیر ظہیر شاہ الہاشمی القادری کی پیدائش 6 اکتوبر 1982ء کو گاؤں چنچل والا، نزد ائیرپورٹ، فیصل آباد میں ہوئی۔</p>
+
+<h3>خاندانی پس منظر</h3>
+<p>برصغیر میں وارد ہونے والے بزرگ حضرت شاہ عبدالملک الہاشمی رحمۃ اللہ علیہ، جنہیں شاہ بدرالملک (یعنی ملکِ ہندوستان کا چودھویں کا چاند) کہا جاتا ہے، امیر سہیل کے لقب سے بھی مشہور ہوئے۔ قدیم ریکارڈ کے مطابق، آپ سلطنتِ اسلامیہ دہلی میں ظہیر الدین بابر کے ساتھ وارد ہوئے اور قاضی کے منصب پر فائز ہوئے۔ آپ رحمۃ اللہ علیہ کو حکومت کی طرف سے بطورِ اعزاز بدرالملک کے لقب سے نوازا گیا۔</p>
+<p>دہلی پہلے ہی اہلِ علم و فضل اور صوفیائے کرام کا مرکز تھا۔ برصغیر کی وسیع و عریض آبادی میں علمائے کرام کی اشد ضرورت تھی، کیونکہ لوگ کثرت سے حلقۂ اسلام میں داخل ہو رہے تھے۔ اس دور میں برصغیر پر سلاطینِ دہلی کی حکومت تھی، جس کا آغاز سلطان محمود غزنوی کے دور سے ہوا۔ بعد ازاں غوری، خلجی اور تغلق خاندان یکے بعد دیگرے حکمران رہے۔</p>
+<p>یہ تمام حکمران علمائے کرام اور صوفیائے عظام کے قدر دان اور عقیدت مند تھے۔ اولیائے کرام کے آستانوں اور خانقاہوں پر حاضری دیتے، ان سے علم حاصل کرتے اور روحانی فیض پاتے تھے۔ بڑی بڑی خانقاہیں اور مدارس تعمیر کروائے گئے، جبکہ مساجد کو مراکزِ دین کی حیثیت سے استوار کیا گیا۔ ان اداروں کے لیے وقت کے سلاطین نے وافر مقدار میں اوقاف مقرر کیے، تاکہ فروغِ اسلام کی راہ میں کوئی مشکل یا رکاوٹ حائل نہ ہو۔</p>
+<p>برصغیر میں آنے والا ہر عالم و قاضی بھی انہی علمی و روحانی درس گاہوں سے وابستہ ہو جاتا تھا۔ بھلا ان مراکزِ اسلام کو کون چھوڑ کر جا سکتا تھا!</p>
+<p>حضرت شاہ عبدالملک الہاشمی المعروف شاہ بدرالملک رحمۃ اللہ علیہ ہمایوں بادشاہ کے ابتدائی دور میں قاضی القضاۃ کے عہدے پر فائز رہے۔ 1530ء میں بابر کی وفات کے بعد بہت سے مجاہدینِ اسلام نے دہلی کی آب و ہوا کی ناسازگاری کے باعث واپس کابل اور سمرقند کا رخ کیا۔ غالباً یہی وہ دور تھا جب حضرت شاہ عبدالملک الہاشمی القریشی رحمۃ اللہ علیہ نے دہلی کو خیرباد کہا اور پوٹھوہار کے علاقے دھمیال میں سکونت اختیار فرمائی۔</p>
+<p>آپ کے پانچ صاحبزادے تھے:<br>1۔ شاہ نہال رحمۃ اللہ علیہ<br>2۔ شاہ بلاول رحمۃ اللہ علیہ<br>3۔ شاہ علاول رحمۃ اللہ علیہ<br>4۔ شاہ شہید بھولا رحمۃ اللہ علیہ<br>5۔ شاہ یونس رحمۃ اللہ علیہ</p>
+<p>حضرت شاہ نہال رحمۃ اللہ علیہ ہمایوں کے عہد میں قانون گو کے سرکاری منصب پر فائز رہے۔ ہمایوں بادشاہ نے آپ کو ایک وسیع قطعۂ اراضی عطا کیا، جہاں بعد میں آبادی قائم ہوئی۔ آپ نے اپنے جدِ امجد کریم شاہ سہام الدین الہاشمی رحمۃ اللہ علیہ کی نسبت سے اس بستی کا نام سہام رکھا، جو آج سہام آباد کے نام سے معروف ہے۔</p>
+<p>دینی و علمی خدمات کے اعتراف میں ہمایوں بادشاہ نے راولپنڈی میں بھی وسیع اراضی آپ کی ملکیت میں دی، جو مدتوں سے آپ کی اولاد کے پاس چلی آ رہی ہے۔</p>
+<p>اسی خانوادۂ علم و فضل کی 37ویں پشت میں حضرت مولانا مخدوم محمد جان الہاشمی رحمۃ اللہ علیہ تبلیغِ دین کے سلسلے میں پنجاب تشریف لائے۔ آپ کے صاحبزادے، عالمِ نبیل، فاضلِ جلیل حضرت قبلہ مولانا مخدوم شاہ فقیر اللہ الہاشمی رحمۃ اللہ علیہ، خطیبِ اسلام حضرت پیر ظہیر احمد شاہ الہاشمی کے دادا جان تھے۔</p>
+<p>حضرت مولانا مخدوم شاہ فقیر اللہ الہاشمی رحمۃ اللہ علیہ نے پنجاب کے معروف شہر لائل پور (موجودہ فیصل آباد) کے گاؤں 241 ر۔ب، چنچل والا میں واقع جامع مسجد صدیق اکبر عثمانیہ میں امامت و خطابت کی ذمہ داریاں سنبھالیں اور اہلِ علاقہ کی دینی و روحانی تربیت کا سلسلہ شروع فرمایا۔ یہ قیامِ پاکستان سے قبل کا دور تھا، جب آپ نے اپنے علم، دعوت اور وعظ و ارشاد کے ذریعے علاقے میں گراں قدر دینی خدمات انجام دیں۔</p>
+
+<h3>والدینِ گرامی</h3>
+<p>آپ کے والدِ گرامی، مخدومِ ملتِ اسلامیہ، اجل عالمِ دین حضرت علامہ مولانا پیر حاجی بشیر احمد شاہ الہاشمی رحمۃ اللہ علیہ، سلسلۂ سہروردیہ میں بیعت تھے اور بعد ازاں سلسلۂ قادریہ میں حضرت علامہ پیر عبدالمجید علوی صاحب، پیر آف دیول شریف رحمۃ اللہ علیہ سے خلافت سے بھی سرفراز ہوئے۔</p>
+<p>آپ نے اپنے والدِ گرامی کی مسندِ علم و عرفان کو سنبھالا اور تقریباً ستر برس تک دینِ اسلام کی خدمت میں مصروف رہے۔ جامع مسجد صدیق اکبر عثمانیہ، چنچل والا میں طویل عرصہ امامت و خطابت کے فرائض انجام دیتے رہے۔ ہزاروں تشنگانِ علم و معرفت کو اپنے علم، وعظ اور روحانی فیض سے سیراب فرماتے رہے۔ علاقے بھر سے لوگ دینی و فقہی مسائل کے حل کے لیے آپ کی خدمت میں حاضر ہوتے، جبکہ آپ نے ہزاروں بچوں کو قرآنِ کریم کی تعلیم سے آراستہ فرمایا۔</p>
+<p>آپ کی والدۂ ماجدہ بھی خاندانِ بنو ہاشم سے تعلق رکھتی تھیں اور ایبٹ آباد سے بیاہ کر فیصل آباد تشریف لائیں۔ آپ ایک نہایت متقیہ، صالحہ اور تہجد گزار خاتون تھیں۔ انہوں نے بھی ہزاروں بچوں اور بچیوں کو قرآنِ کریم کی تعلیم دی۔ علاقے کی کئی نسلیں، بالخصوص تین نسلوں سے تعلق رکھنے والے افراد، آج بھی اس گھرانے کو اپنا استاد گھرانہ سمجھتے ہیں اور اس کے علمی و دینی احسانات کو قدر و احترام سے یاد کرتے ہیں۔</p>
+<p>دونوں والدین کا مزارِ اقدس جامع مسجد صدیق اکبر عثمانیہ کے سامنے، علاقے کی معروف سماجی شخصیت میاں محمد بشیر احمد شہباز کی وقف کردہ جگہ پر واقع ہے، جو آج بھی اہلِ علاقہ اور عقیدت مندوں کے لیے مرکزِ محبت و عقیدت ہے۔</p>
+
+<h3>نسبِ عالی</h3>
+<p>حضرت پیر ظہیر احمد شاہ الہاشمی زید مجدہ کا سلسلۂ نسب چالیس واسطوں کے ذریعے امیر المؤمنین، خلیفۃ المسلمین، دامادِ رسولِ اکرم ﷺ، زوجِ بتول، مولائے کائنات حضرت سیدنا علی المرتضیٰ رضی اللہ عنہ تک پہنچتا ہے۔</p>
+<h3>سلسلۂ نسبِ مبارک</h3>
+<p>
+1۔ حضرت سیدنا علی بن ابی طالب رضی اللہ عنہ<br>
+2۔ حضرت محمد بن الحنفیہ<br>
+3۔ حضرت سیدنا محمد الاکبر<br>
+4۔ شیخ عون محمد المعروف امیر سہیل<br>
+5۔ خواجہ محمد شاہ الہاشمی المعروف شیخ العجائب<br>
+6۔ خواجہ بہاء الدین شاہ الہاشمی<br>
+7۔ شیخ کوثر شاہ الہاشمی<br>
+8۔ خواجہ عبدالصمد شاہ الہاشمی<br>
+9۔ خواجہ سعد الدین شاہ العلوی الہاشمی<br>
+10۔ خواجہ سہام الدین شاہ الہاشمی<br>
+11۔ شیخ تاج الدین شاہ العلوی الہاشمی<br>
+12۔ شیخ یحییٰ شاہ الہاشمی<br>
+13۔ خواجہ عبدالرحمن شاہ الہاشمی<br>
+14۔ خواجہ عماد الدین شاہ الہاشمی<br>
+15۔ شیخ ظاہر شاہ مطلبی الہاشمی<br>
+16۔ شیخ پیر عطار شاہ العلوی الہاشمی<br>
+17۔ خواجہ پیر سائر شاہ الہاشمی<br>
+18۔ خواجہ شعار محمد شاہ الہاشمی<br>
+19۔ خواجہ جنید شاہ الہاشمی<br>
+20۔ شیخ احمد شاہ الہاشمی<br>
+21۔ مخدوم فیروز الدین شاہ الہاشمی<br>
+22۔ مخدوم کمال الدین شاہ الہاشمی<br>
+23۔ مخدوم شجاع الدین شاہ الہاشمی<br>
+24۔ شیخ دلاور شاہ الہاشمی<br>
+25۔ خواجہ محمد مالک شاہ الہاشمی<br>
+26۔ خواجہ عبدالمالک شاہ الہاشمی المعروف شاہ بدرالملک<br>
+27۔ خواجہ نہال شاہ الہاشمی<br>
+28۔ مخدوم یعقوب شاہ الہاشمی<br>
+29۔ شیخ احمد شاہ الہاشمی<br>
+30۔ شیخ کریم الدین شاہ الہاشمی<br>
+31۔ پیر نیک محمد شاہ الہاشمی<br>
+32۔ مخدوم پیر عبدالوہاب شاہ الہاشمی<br>
+33۔ پیر سیف اللہ شاہ الہاشمی<br>
+34۔ پیر گل محمد شاہ الہاشمی<br>
+35۔ پیر محمد سعید شاہ الہاشمی<br>
+36۔ مخدوم غلام حسین شاہ الہاشمی<br>
+37۔ مفسرِ قرآن شرف حسین شاہ الہاشمی<br>
+38۔ شیخ الحدیث والتفسیر پیر محمد جان شاہ الہاشمی<br>
+39۔ پیر فقیر اللہ شاہ الہاشمی المعروف میاں جی سرکار<br>
+40۔ مبلغِ اسلام مخدوم پیر بشیر احمد شاہ الہاشمی<br>
+41۔ حضرت پیر ظہیر احمد شاہ الہاشمی
+</p>
+</div></details>
+<h2>ہمارے شعبے</h2>
+<div class="cards"><a href="#photos">تصویریں</a><a href="#poetry">شاعری</a><a href="#books">کتاب برائے فروخت</a><a href="#pdf">پی ڈی ایف کتابیں</a></div>
+</div>
+</section>
+
+<section class="page wrap gallery" id="photos"><h2>تصویریں</h2><div id="gallery"></div></section>
+<section class="page wrap" id="poetry"><h2>شاعری</h2><div class="box">کلام جلد شامل کیا جائے گا</div></section>
+<section class="page wrap gallery" id="books"><h2>کتاب برائے فروخت</h2>
+<img src="books/cover.jpg" onerror="this.onerror=null;this.src='books/cover.png'" alt="سرورق"><br><a class="btn" href="https://wa.me/923457677175">واٹس ایپ پر آرڈر کریں</a><div id="pages"></div></section>
+<section class="page wrap" id="pdf"><h2>پی ڈی ایف کتابیں</h2>
+<a class="box" href="pdf/book1.pdf" download>اشکِ ندامت</a><a class="box" href="pdf/book2.pdf" download>مدنی دلبر</a><a class="box" href="pdf/book3.pdf" download>ندائے یارسول اللہ</a><a class="box" href="pdf/book4.pdf" download>چوتھی کتاب</a></section>
+
+<footer>
+<h3 style="color:#e8cc7a">رابطہ کریں</h3>
+<a href="https://wa.me/923457677175">واٹس ایپ: <span dir="ltr">0345-7677175</span></a>
+<a href="tel:+923357090806">فون: <span dir="ltr">0335-7090806</span></a>
+<a href="mailto:peerzaheershahhashmi63@gmail.com">peerzaheershahhashmi63@gmail.com</a>
+</footer>
+<script>
+var menu=document.getElementById("menu");
+function add(box,names){var im=document.createElement("img"),n=0;im.loading="lazy";im.onerror=function(){n++;if(n<names.length)im.src=names[n];else im.remove()};im.src=names[0];document.getElementById(box).appendChild(im)}
+for(var i=1;i<=30;i++)add("gallery",["images/photo ("+i+").jpg"]);
+function show(){var id=location.hash.slice(1)||"home";document.querySelectorAll(".page").forEach(function(s){s.classList.toggle("show",s.id===id)});menu.style.display="none";scrollTo(0,0)}
+onhashchange=show;show();
+</script>
+<style>
+body{background:#faf6ea}header,footer,.hero{background:#07382a!important}
+h2,h3,.card2 b{font-family:'Noto Nastaliq Urdu',serif}
+.bio h3,summary{font-family:Gulzar,serif}
+#menu{overflow:auto;font-family:Arial,sans-serif}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card2{background:#fff;border:1px solid #e5d7a8;border-radius:12px;padding:10px;display:block}
+.card2 img{width:100%;height:190px;object-fit:contain}
+.b{display:inline-block;background:#c9a44c;color:#07382a;border:0;border-radius:20px;padding:3px 16px;margin:4px;font:700 16px 'Noto Naskh Arabic',serif}
+.in{font:18px inherit;padding:6px;margin:5px;border:1px solid #c9a44c;border-radius:8px;max-width:100%}
+#big,#rd{display:none;position:fixed;inset:0;z-index:50;background:#000f;overflow:auto;text-align:center}
+#big img{max-width:100%;max-height:80vh;transition:.2s}
+#rd canvas{display:block;margin:auto}#rd iframe{width:100%;height:85vh;border:0}
+</style>
+<div id="big"><img alt=""><button class="nv" data-a="prev" style="right:8px" aria-label="پچھلی">›</button><button class="nv" data-a="next" style="left:8px" aria-label="اگلی">‹</button></div>
+<script>
+window.readPdf=function(i){location.href=books[i].pdf};
+/* ===== کتابوں کی معلومات: خالی جگہ "" میں خود لکھیں، خالی چیز ویب سائٹ پر نظر نہیں آئے گی ===== */
+var A="پیر ظہیر شاہ ہاشمی";
+function B(name,pdf,cover){return {name:name,pdf:pdf,cover:cover||"",author:A,price:"",cat:"",about:"",pages:"",lang:"",size:"",year:"",stock:"",isNew:false}}
+var books=[B("اشکِ ندامت","pdf/book (1).pdf"),B("مدنی دلبر","pdf/book (2).pdf","pdf/cover (2).jpg"),B("ندائے یارسول اللہ","pdf/book (3).pdf","pdf/cover (3).jpg"),B("ہر سانس عبادت","pdf/book (4).pdf","pdf/cover (4).jpg"),B("بڑھاپے کی لاٹھی","pdf/book (5).pdf","pdf/cover (5).jpg"),
+B("سیادت بنی ہاشم","","books/cover.jpg"),B("خطیبِ کربلا (دو جلدیں)","","books/cover2.jpg"),B("خطباتِ محافل","","books/cover3.jpg")];
+books[5].price="1250";books[6].price="1560";books[7].price="700";
+var PDFS=[0,1,2,3,4],SALE=[5,6,7];
+function cover(i){var b=books[i];return b.cover?'<img loading="lazy" src="'+b.cover+'" alt="'+b.name+'">':'<div class="bk c'+i+'"><span>'+b.name+'</span><small>پیر ظہیر شاہ ہاشمی</small></div>'}
+var kalam=[ /* {title:"عنوان",text:`کلام`}, */ ];
+/* تصویر نمبر لکھیں، مثلاً "خطابات":[3,4] */
+var cats={"خطابات":[],"جلسے":[],"محافل":[],"یادگار لمحات":[]};
+var WA="923457677175",$=function(i){return document.getElementById(i)},main=document.createElement("div");
+main.className="page wrap";main.id="dyn";document.querySelector("footer").before(main);
+function card(i){var b=books[i];if(b.pdf)return "";return '<a class="card2" href="#book-'+i+'">'+cover(i)+'<b>'+b.name+'</b><br>'+b.author+(b.price?'<br>'+b.price+' روپے':'')+(b.about?'<br>'+b.about:'')+'</a>'}
+function share(){return '<button class="b" onclick="share()">شیئر کریں</button>'}
+window.share=function(){if(navigator.share)navigator.share({url:location.href});else open("https://wa.me/?text="+encodeURIComponent(location.href))};
+window.order=function(i){var b=books[i];open("https://wa.me/"+WA+"?text="+encodeURIComponent("السلام علیکم، آرڈر:\nکتاب: "+b.name+"\nتعداد: "+$("q").value+"\nقیمت: "+(b.price?b.price+" روپے":"بتا دیں")))};
+var back='<button class="b" onclick="history.back()">→ واپس</button><br>';
+function book(i){var b=books[i],n=books.length,h=back+'<h2>'+b.name+'</h2>'+(b.cover?'<img class="photo" src="'+b.cover+'" alt="">':'')+'<p>مصنف: '+b.author+'</p>';
+[["about","تعارف"],["price","قیمت"],["pages","صفحات"],["lang","زبان"],["size","سائز"],["year","سنِ اشاعت"],["stock","دستیابی"]].forEach(function(f){if(b[f[0]])h+='<p>'+f[1]+': '+b[f[0]]+'</p>'});
+if(b.pdf)h+='<a class="b" href="'+b.pdf+'">Read Online</a><a class="b" href="'+b.pdf+'" download>PDF ڈاؤن لوڈ</a>';
+h+='<p>تعداد <input class="in" id="q" type="number" min="1" value="1" style="width:80px"></p><button class="b" onclick="order('+i+')">WhatsApp آرڈر</button>'+share();
+if(i==5)h+='<h3>کتاب کے چند صفحات</h3>';return h}
+var shop=$("books");shop.innerHTML='<h2>کتابیں</h2><input class="in" id="s" placeholder="کتاب تلاش کریں"><select class="in" id="f"><option value="">برائے فروخت</option></select><div class="g" id="list"></div><h3>سیادت بنی ہاشم کے صفحات</h3><div id="pages"></div>';
+books.forEach(function(b){if(b.cat)$("f").add(new Option(b.cat,b.cat))});
+function list(){var q=$("s").value,f=$("f").value;$("list").innerHTML=books.map(function(b,i){var ok=b.name.includes(q)&&((!f&&!b.pdf)||(f=="pdf"?b.pdf:f=="sale"?!b.pdf:b.cat==f));return ok?card(i):""}).join("")}
+$("s").oninput=$("f").onchange=list;list();
+function pdfList(){$("pdf").innerHTML='<h2>پی ڈی ایف کتابیں</h2><div class="g">'+PDFS.map(function(i){var b=books[i];return '<div class="card2">'+cover(i)+'<h3>'+b.name+'</h3><a class="b" href="'+b.pdf+'">Read Online</a><a class="b" href="'+b.pdf+'" download>Download</a></div>'}).join("")+'</div>'}
+pdfList();
+if(location.protocol!="file:")books.slice(0,5).forEach(function(b,i){fetch(b.pdf,{method:"HEAD"}).then(function(r){if(!r.ok){b.pdf="pdf/book"+(i+1)+".pdf";pdfList()}})});
+(function page(n){if(n>60)return;var m=new Image(),t=["books/"+n+".jpg","books/page ("+n+").jpg"],k=0;m.onload=function(){$("pages").appendChild(m);page(n+1)};m.onerror=function(){if(++k<t.length)m.src=t[k]};m.src=t[0]})(1);
+$("poetry").innerHTML='<h2>شاعری و کلام</h2>'+(kalam.map(function(k,i){return '<a class="box" href="#kalam-'+i+'">'+k.title+'</a>'}).join("")||'<div class="box">کلام جلد شامل کیا جائے گا</div>');
+var fresh=books.map(function(b,i){return b.isNew?card(i):""}).join("");
+document.querySelector("#home .wrap").insertAdjacentHTML("beforeend",'<h2>کتابیں برائے فروخت</h2><div class="g">'+SALE.map(card).join("")+'</div><h2>پی ڈی ایف لائبریری</h2><div class="g">'+PDFS.map(function(i){return '<a class="card2" href="#pdf">'+cover(i)+'<b>'+books[i].name+'</b></a>'}).join("")+'</div>'+(fresh?'<h2>نئی اشاعتیں</h2><div class="g">'+fresh+'</div>':'')+
+'<div class="box"><h3>YouTube</h3><a class="b" target="_blank" href="https://youtube.com/@aaqibqadririzwi">Subscribe کریں</a></div><div class="box"><h3>TikTok</h3><p>20,000 سے زائد فالوورز</p><a class="b" target="_blank" href="https://www.tiktok.com/@razvimediachannel">Follow کریں</a></div><a class="b" href="#tribute">خراجِ تحسین</a>');
+var m=$("menu");m.setAttribute("translate","no");m.insertAdjacentHTML("beforeend",'<a href="#tribute">Tribute</a><a href="#contact">Contact</a>');
+document.querySelector("footer").id="contact";
+window.show=function(){var h=location.hash.slice(1)||"home",t=h.split("-"),i=+t[1],id=h;
+if(h=="contact"){id="home"}
+if(t[0]=="book"&&books[i]){main.innerHTML=book(i);id="dyn";if(i==5)main.appendChild($("pages"))}
+else if($("pages").parentNode==main)shop.appendChild($("pages"));
+if(t[0]=="kalam"&&kalam[i]){main.innerHTML=back+'<h2>'+kalam[i].title+'</h2><div class="box" style="white-space:pre-line">'+kalam[i].text+'</div>'+share();id="dyn"}
+if(h=="tribute"){main.innerHTML=back+'<h2>خراجِ تحسین</h2><div class="box">یہ ویب سائٹ مرشدِ پاک پیر ظہیر شاہ ہاشمی کی خدمت میں عقیدت و محبت کا ایک تحفہ ہے، تاکہ آپ کی تصانیف، کلام اور پیغام زیادہ سے زیادہ لوگوں تک پہنچے۔ اللہ تعالیٰ آپ کا سایہ ہم پر سلامت رکھے۔ آمین</div>';id="dyn"}
+document.querySelectorAll(".page").forEach(function(x){x.classList.toggle("show",x.id==id)});$("menu").style.display="none";
+if(h=="contact")$("contact").scrollIntoView();else scrollTo(0,0)};
+onhashchange=window.show;window.show();
+var g=$("big"),im=g.querySelector("img"),set=[],at=0,z=1;
+function pic(){im.src=set[at].src}
+document.addEventListener("click",function(e){var t=e.target;if(t.matches("#gallery img,#pages img")){set=[].filter.call(t.parentNode.children,function(x){return x.style.display!="none"});at=set.indexOf(t);g.style.display="block";pic()}
+var a=t.dataset.a;if(!a){if(t==g)g.style.display="none";return}at=(at+(a=="next"?1:set.length-1))%set.length;pic()});
+</script>
+<style>#gallery,#pages{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important}#gallery img,#pages img{height:180px!important;border:3px solid #fff;box-shadow:0 2px 8px #0003}</style>
+<style>
+#big img{position:absolute;inset:0;margin:auto;max-width:92%;max-height:90%}
+.nv{position:absolute;top:45%;width:48px;height:60px;font-size:36px;line-height:1;background:#000a;color:#fff;border:0;border-radius:8px}
+.bk{width:130px;height:185px;margin:14px auto;display:flex;flex-direction:column;justify-content:space-between;padding:22px 10px 12px;color:#f6e2a0;border-radius:4px 10px 10px 4px;border-left:10px solid #0005;box-shadow:inset 0 0 0 5px #0000,inset 0 0 0 7px #e8cc7a88,7px 7px 0 -2px #eee6cf,12px 14px 18px #0005;transform:perspective(600px) rotateY(-14deg);font-family:'Noto Nastaliq Urdu',serif}
+.bk span{font-size:19px;font-weight:700;line-height:2.3}.bk small{font-size:11px}
+.c0{background:linear-gradient(135deg,#123456,#2b5c86)}.c1{background:linear-gradient(135deg,#064e3b,#12805c)}.c2{background:linear-gradient(135deg,#5b1026,#9b2948)}.c3{background:linear-gradient(135deg,#3b2063,#6d43a0)}
+</style>
+</body>
+</html>
