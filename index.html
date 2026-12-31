@@ -293,7 +293,25 @@ $("pf").onclick=function(){if($("rd").requestFullscreen)$("rd").requestFullscree
   };
   window.addEventListener("popstate", function () { box.style.display = "none"; });
 })();
-</script>olumn;justify-content:space-between;padding:22px 10px 12px;color:#f6e2a0;border-radius:4px 10px 10px 4px;border-left:10px solid #0005;box-shadow:inset 0 0 0 5px #0000,inset 0 0 0 7px #e8cc7a88,7px 7px 0 -2px #eee6cf,12px 14px 18px #0005;transform:perspective(600px) rotateY(-14deg);font-family:'Noto Nastaliq Urdu',serif}
+</script>olumn;justify-content:space-between;padding:22px 10px 12px;color:#f6e2a0;border-radius:4px 10px 10px 4px;border-left:10px solid #0005;box-shadow:inset 0 0 0 5px #0000,inset 0 0 0 7px #e8cc7a88,7px 7px 0 -2px<style>
+.bk{width:140px;height:200px;margin:14px auto;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:14px 8px;color:#f8e6a8;border-radius:4px 10px 10px 4px;border-left:10px solid #0006;outline:2px solid #e8cc7a99;outline-offset:-9px;box-shadow:7px 7px 0 -2px #eee6cf,12px 14px 18px #0005;font-family:'Noto Nastaliq Urdu',serif}
+.bk i{font-style:normal;font-size:30px}.bk span{font-size:19px;font-weight:700;line-height:2.3}.bk small{font-size:11px}
+.c0{background:linear-gradient(135deg,#10233f,#2b5c86)}.c1{background:linear-gradient(135deg,#043d2c,#12805c)}.c2{background:linear-gradient(135deg,#4a0b1e,#9b2948)}.c3{background:linear-gradient(135deg,#2a1650,#6d43a0)}
+</style>
+<script>
+(function () {
+  var icons = ["💧", "🌹", "🕌", "📿"];
+  function cover(i) {
+    return '<div class="bk c' + i + '"><i>' + icons[i] + '</i><span>' + books[i].name + '</span><small>پیر ظہیر شاہ ہاشمی</small></div>';
+  }
+  window.readPdf = function (i) { location.href = books[i].pdf; };
+  document.querySelectorAll("#pdf .bk").forEach(function (old, i) { old.outerHTML = cover(i); });
+  document.querySelector("#home .wrap").insertAdjacentHTML("beforeend",
+    '<h2>ہماری کتابیں</h2><div class="g">' + [0,1,2,3].map(function (i) {
+      return '<a class="card2" href="#pdf">' + cover(i) + '</a>';
+    }).join("") + '</div>');
+})();
+</script> #eee6cf,12px 14px 18px #0005;transform:perspective(600px) rotateY(-14deg);font-family:'Noto Nastaliq Urdu',serif}
 .bk span{font-size:19px;font-weight:700;line-height:2.3}.bk small{font-size:11px}
 .c0{background:linear-gradient(135deg,#123456,#2b5c86)}.c1{background:linear-gradient(135deg,#064e3b,#12805c)}.c2{background:linear-gradient(135deg,#5b1026,#9b2948)}.c3{background:linear-gradient(135deg,#3b2063,#6d43a0)}
 </style>
