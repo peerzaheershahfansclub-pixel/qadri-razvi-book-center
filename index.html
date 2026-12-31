@@ -52,12 +52,10 @@ footer a{display:block}
 
 <section class="page" id="home">
 <div class="hero"><img class="logo" src="logo.png" onerror="this.onerror=null;this.src='logo.jpg'" alt="لوگو"><h1 class="en">QADRI RAZVI<br>BOOK CENTER</h1></div>
-<div class="wrap intro"><div class="box"><h3>خوش آمدید</h3><p>یہ پیر ظہیر شاہ ہاشمی صاحب کی ویب سائٹ ہے۔ یہاں آپ کی تصانیف، تعارف اور تصاویر ایک ہی جگہ دیکھی جا سکتی ہیں۔</p></div>
-<a class="box" href="#pdf"><h3>کتابیں پڑھیں</h3><p>کتابوں کے حصے میں دستیاب کتابیں آن لائن پڑھیں یا ڈاؤن لوڈ کریں۔</p></a>
-<a class="box" href="#books"><h3>کتاب منگوائیں</h3><p>مطبوعہ کتاب کھول کر "WhatsApp آرڈر" دبائیں اور واٹس ایپ پر اپنا پیغام بھیجیں۔</p></a></div>
 <div class="wrap">
 <img class="photo" src="images/photo (33).jpg" alt="پیر صاحب">
 <h2>پیر ظہیر شاہ ہاشمی</h2>
+
 <details class="box"><summary>حالاتِ زندگی پڑھیں</summary>
 <div class="bio">
 <h3>شاہ صاحب کا تعارف</h3>
@@ -138,7 +136,9 @@ footer a{display:block}
 </div></details>
 <h2>ہمارے شعبے</h2>
 <div class="cards"><a href="#photos">تصویریں</a><a href="#poetry">شاعری</a><a href="#books">کتاب برائے فروخت</a><a href="#pdf">پی ڈی ایف کتابیں</a></div>
+
 </div>
+
 </section>
 
 <section class="page wrap gallery" id="photos"><h2>تصویریں</h2><div id="gallery"></div></section>
@@ -253,3 +253,15 @@ if(a&&!a.hasAttribute("download")&&/Android/i.test(navigator.userAgent)&&locatio
 </script>
 </body>
 </html>
+<script>
+var newName = "یہاں کتاب کا نام لکھیں";
+books[8] = B(newName, "pdf/book (6).pdf");
+$("poetry").innerHTML = '<h2>شاعری و کلام</h2><div class="g">' + [1,3,8].map(function (i) {
+  var b = books[i];
+  var img = b.cover ? '<img src="' + b.cover + '" alt="">' : '📗';
+  return '<div class="card2">' + img + '<h3>' + b.name + '</h3>' +
+    '<a class="b" href="' + b.pdf + '">Read Online</a>' +
+    '<a class="b" href="' + b.pdf + '" download>Download</a></div>';
+}).join("") + '</div>';
+</script>
+
