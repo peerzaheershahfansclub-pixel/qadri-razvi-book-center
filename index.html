@@ -3,8 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qadri Razvi Book Center</title>
-<meta name="description" content="قادری رضوی بک سینٹر: پیر ظہیر شاہ ہاشمی کی کتابیں، کلام اور تصاویر">
+<title>قادری رضوی بک سینٹر | Peer Zaheer Shah Hashmi Books</title>
+<meta name="description" content="قادری رضوی بک سینٹر: پیر ظہیر شاہ ہاشمی کی کتابیں، نعتیہ کلام اور تصاویر۔ کتابیں آن لائن پڑھیں، ڈاؤن لوڈ کریں یا واٹس ایپ پر منگوائیں۔">
+<link rel="canonical" href="https://peerzaheershahfansclub-pixel.github.io/qadri-razvi-book-center/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="قادری رضوی بک سینٹر | Peer Zaheer Shah Hashmi Books">
+<meta property="og:description" content="قادری رضوی بک سینٹر: پیر ظہیر شاہ ہاشمی کی کتابیں، نعتیہ کلام اور تصاویر۔ کتابیں آن لائن پڑھیں، ڈاؤن لوڈ کریں یا واٹس ایپ پر منگوائیں۔">
+<meta property="og:url" content="https://peerzaheershahfansclub-pixel.github.io/qadri-razvi-book-center/">
+<meta property="og:image" content="https://peerzaheershahfansclub-pixel.github.io/qadri-razvi-book-center/logo.png">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BookStore", "name": "قادری رضوی بک سینٹر", "url": "https://peerzaheershahfansclub-pixel.github.io/qadri-razvi-book-center/", "telephone": "+923477878403"}</script>
+
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -213,7 +223,7 @@ if(location.protocol!="file:")books.slice(0,5).forEach(function(b,i){fetch(b.pdf
 $("poetry").innerHTML='<h2>شاعری و کلام</h2>'+(kalam.map(function(k,i){return '<a class="box" href="#kalam-'+i+'">'+k.title+'</a>'}).join("")||'<div class="box">کلام جلد شامل کیا جائے گا</div>');
 var fresh=books.map(function(b,i){return b.isNew?card(i):""}).join("");
 document.querySelector("#home .wrap").insertAdjacentHTML("beforeend",'<h2>کتابیں برائے فروخت</h2><div class="g">'+SALE.map(card).join("")+'</div><h2>پی ڈی ایف لائبریری</h2><div class="g">'+PDFS.map(function(i){return '<a class="card2" href="#pdf">'+cover(i)+'<b>'+books[i].name+'</b></a>'}).join("")+'</div>'+(fresh?'<h2>نئی اشاعتیں</h2><div class="g">'+fresh+'</div>':'')+
-'<div class="box"><h3>YouTube</h3><a class="b" target="_blank" href="https://youtube.com/@aaqibqadririzwi">Subscribe کریں</a></div><div class="box"><h3>TikTok</h3><p>20,000 سے زائد فالوورز</p><a class="b" target="_blank" href="https://www.tiktok.com/@razvimediachannel">Follow کریں</a></div><a class="b" href="#tribute">خراجِ تحسین</a>');
+'<a class="b" href="#tribute">خراجِ تحسین</a>');
 var m=$("menu");m.setAttribute("translate","no");m.insertAdjacentHTML("beforeend",'<a href="#tribute">Tribute</a><a href="#contact">Contact</a>');
 document.querySelector("footer").id="contact";
 window.show=function(){var h=location.hash.slice(1)||"home",t=h.split("-"),i=+t[1],id=h;
@@ -260,5 +270,10 @@ poetryList();
 if(location.protocol!="file:")[[4,5],[8,6]].forEach(function(x){var b=books[x[0]],root="book ("+x[1]+").pdf";
 fetch("pdf/"+root,{method:"HEAD"}).then(function(r){if(!r.ok){b.pdf=root;pdfList();poetryList()}})});
 </script>
+<style>
+.soc{position:fixed;left:10px;bottom:14px;z-index:8;display:flex;flex-direction:column;gap:10px}
+.soc a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;border:2px solid #fff;box-shadow:0 3px 8px #0005}
+</style>
+<div class="soc"><a style="background:#111" target="_blank" rel="noopener" aria-label="TikTok" href="https://www.tiktok.com/@razvimediachannel"><i class="fa-brands fa-tiktok"></i></a><a style="background:#e00" target="_blank" rel="noopener" aria-label="YouTube" href="https://youtube.com/@aaqibqadririzwi"><i class="fa-brands fa-youtube"></i></a></div>
 </body>
 </html>
