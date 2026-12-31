@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qadri Razvi Book Center</title>
 <meta name="description" content="قادری رضوی بک سینٹر: پیر ظہیر شاہ ہاشمی کی کتابیں، کلام اور تصاویر">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Noto Naskh Arabic',serif;background:#fbf8f0;color:#24302b;line-height:2.1;text-align:center}
@@ -153,9 +153,8 @@ footer a{display:block}
 </footer>
 <script>
 var menu=document.getElementById("menu");
-function add(box,names){var im=document.createElement("img"),n=0;im.onerror=function(){n++;if(n<names.length)im.src=names[n];else im.remove()};im.src=names[0];document.getElementById(box).appendChild(im)}
+function add(box,names){var im=document.createElement("img"),n=0;im.loading="lazy";im.onerror=function(){n++;if(n<names.length)im.src=names[n];else im.remove()};im.src=names[0];document.getElementById(box).appendChild(im)}
 for(var i=1;i<=30;i++)add("gallery",["images/photo ("+i+").jpg"]);
-for(var p=1;p<=60;p++)add("pages",["books/"+p+".jpg","books/"+p+".png","books/page ("+p+").jpg","books/page ("+p+").png"]);
 function show(){var id=location.hash.slice(1)||"home";document.querySelectorAll(".page").forEach(function(s){s.classList.toggle("show",s.id===id)});menu.style.display="none";scrollTo(0,0)}
 onhashchange=show;show();
 </script>
@@ -173,40 +172,41 @@ h2,h3,.card2 b{font-family:'Noto Nastaliq Urdu',serif}
 #big img{max-width:100%;max-height:80vh;transition:.2s}
 #rd canvas{display:block;margin:auto}#rd iframe{width:100%;height:85vh;border:0}
 </style>
-<div id="big"><div><button class="b" data-a="prev">▶ پچھلی</button><button class="b" data-a="next">اگلی ◀</button><button class="b" data-a="zi">+</button><button class="b" data-a="zo">−</button><a class="b" id="dl" download>ڈاؤن لوڈ</a><button class="b" data-a="x">✕</button></div><img alt=""></div>
+<div id="big"><img alt=""><button class="nv" data-a="prev" style="right:8px" aria-label="پچھلی">›</button><button class="nv" data-a="next" style="left:8px" aria-label="اگلی">‹</button></div>
 <div id="rd"><div><button class="b" id="pp">پچھلا صفحہ</button><button class="b" id="pn">اگلا صفحہ</button><button class="b" id="pi">+</button><button class="b" id="po">−</button><button class="b" id="pf">فل اسکرین</button><button class="b" id="px">✕</button></div><div id="pv"></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 /* ===== کتابوں کی معلومات: خالی جگہ "" میں خود لکھیں، خالی چیز ویب سائٹ پر نظر نہیں آئے گی ===== */
 var A="پیر ظہیر شاہ ہاشمی";
 function B(name,pdf,cover){return {name:name,pdf:pdf,cover:cover||"",author:A,price:"",cat:"",about:"",pages:"",lang:"",size:"",year:"",stock:"",isNew:false}}
-var books=[B("اشکِ ندامت","pdf/book (1).pdf"),B("مدنی دلبر","pdf/book (2).pdf"),B("ندائے یارسول اللہ","pdf/book (3).pdf"),B("چوتھی کتاب","pdf/book (4).pdf"),B("کتاب برائے فروخت","","books/cover.jpg")];
+var books=[B("اشکِ ندامت","pdf/book (1).pdf"),B("مدنی دلبر","pdf/book (2).pdf"),B("ندائے یارسول اللہ","pdf/book (3).pdf"),B("ہر سانس عبادت","pdf/book (4).pdf"),B("سیادت بنی ہاشم","","books/cover.jpg")];
+books[4].price="1260";
 var kalam=[ /* {title:"عنوان",text:`کلام`}, */ ];
 /* تصویر نمبر لکھیں، مثلاً "خطابات":[3,4] */
 var cats={"خطابات":[],"جلسے":[],"محافل":[],"یادگار لمحات":[]};
 var WA="923457677175",$=function(i){return document.getElementById(i)},main=document.createElement("div");
 main.className="page wrap";main.id="dyn";document.querySelector("footer").before(main);
-function card(i){var b=books[i];return '<a class="card2" href="#book-'+i+'">'+(b.cover?'<img src="'+b.cover+'" alt="">':'📗<br>')+'<b>'+b.name+'</b><br>'+b.author+(b.price?'<br>'+b.price+' روپے':'')+(b.about?'<br>'+b.about:'')+'</a>'}
+function card(i){var b=books[i];if(b.pdf)return "";return '<a class="card2" href="#book-'+i+'">'+(b.cover?'<img src="'+b.cover+'" alt="">':'📗<br>')+'<b>'+b.name+'</b><br>'+b.author+(b.price?'<br>'+b.price+' روپے':'')+(b.about?'<br>'+b.about:'')+'</a>'}
 function share(){return '<button class="b" onclick="share()">شیئر کریں</button>'}
 window.share=function(){if(navigator.share)navigator.share({url:location.href});else open("https://wa.me/?text="+encodeURIComponent(location.href))};
 window.order=function(i){var b=books[i];open("https://wa.me/"+WA+"?text="+encodeURIComponent("السلام علیکم، آرڈر:\nکتاب: "+b.name+"\nتعداد: "+$("q").value+"\nقیمت: "+(b.price?b.price+" روپے":"بتا دیں")))};
 var back='<button class="b" onclick="history.back()">→ واپس</button><br>';
 function book(i){var b=books[i],n=books.length,h=back+'<h2>'+b.name+'</h2>'+(b.cover?'<img class="photo" src="'+b.cover+'" alt="">':'')+'<p>مصنف: '+b.author+'</p>';
 [["about","تعارف"],["price","قیمت"],["pages","صفحات"],["lang","زبان"],["size","سائز"],["year","سنِ اشاعت"],["stock","دستیابی"]].forEach(function(f){if(b[f[0]])h+='<p>'+f[1]+': '+b[f[0]]+'</p>'});
-if(b.pdf)h+='<button class="b" onclick="readPdf('+i+')">آن لائن پڑھیں</button><a class="b" href="'+b.pdf+'" download>PDF ڈاؤن لوڈ</a>';
-h+='<p>تعداد <input class="in" id="q" type="number" min="1" value="1" style="width:80px"></p><button class="b" onclick="order('+i+')">WhatsApp آرڈر</button>'+share()+'<br><a class="b" href="#book-'+((i+n-1)%n)+'">▶ پچھلی کتاب</a><a class="b" href="#book-'+((i+1)%n)+'">اگلی کتاب ◀</a>';
+if(b.pdf)h+='<button class="b" onclick="readPdf('+i+')">Read Online</button><a class="b" href="'+b.pdf+'" download>PDF ڈاؤن لوڈ</a>';
+h+='<p>تعداد <input class="in" id="q" type="number" min="1" value="1" style="width:80px"></p><button class="b" onclick="order('+i+')">WhatsApp آرڈر</button>'+share();
 if(!b.pdf)h+='<h3>کتاب کے چند صفحات</h3>';return h}
-var shop=$("books");shop.innerHTML='<h2>کتابیں</h2><input class="in" id="s" placeholder="کتاب تلاش کریں"><select class="in" id="f"><option value="">تمام کتابیں</option><option value="pdf">PDF کتابیں</option><option value="sale">برائے فروخت</option></select><div class="g" id="list"></div><h3>کتاب کے صفحات</h3><div id="pages"></div>';
-for(var p=1;p<=60;p++)add("pages",["books/page ("+p+").jpg","books/"+p+".jpg","books/page ("+p+").png","books/"+p+".png"]);
+var shop=$("books");shop.innerHTML='<h2>کتابیں</h2><input class="in" id="s" placeholder="کتاب تلاش کریں"><select class="in" id="f"><option value="">برائے فروخت</option></select><div class="g" id="list"></div><h3>کتاب کے صفحات</h3><div id="pages"></div>';
 books.forEach(function(b){if(b.cat)$("f").add(new Option(b.cat,b.cat))});
-function list(){var q=$("s").value,f=$("f").value;$("list").innerHTML=books.map(function(b,i){var ok=b.name.includes(q)&&(!f||(f=="pdf"?b.pdf:f=="sale"?!b.pdf:b.cat==f));return ok?card(i):""}).join("")}
+function list(){var q=$("s").value,f=$("f").value;$("list").innerHTML=books.map(function(b,i){var ok=b.name.includes(q)&&((!f&&!b.pdf)||(f=="pdf"?b.pdf:f=="sale"?!b.pdf:b.cat==f));return ok?card(i):""}).join("")}
 $("s").oninput=$("f").onchange=list;list();
-$("pdf").innerHTML='<h2>ڈیجیٹل لائبریری</h2><div class="g">'+books.map(function(b,i){return b.pdf?card(i):""}).join("")+'</div>';
+function pdfList(){$("pdf").innerHTML='<h2>پی ڈی ایف کتابیں</h2><div class="g">'+[0,1,2,3].map(function(i){var b=books[i];return '<div class="card2"><div class="bk c'+i+'"><span>'+b.name+'</span><small>پیر ظہیر شاہ ہاشمی</small></div><h3>'+b.name+'</h3><button class="b" onclick="readPdf('+i+')">آن لائن پڑھیں</button><a class="b" href="'+b.pdf+'" download>Download</a></div>'}).join("")+'</div>'}
+pdfList();
+if(location.protocol!="file:")books.slice(0,4).forEach(function(b,i){fetch(b.pdf,{method:"HEAD"}).then(function(r){if(!r.ok){b.pdf="pdf/book"+(i+1)+".pdf";pdfList()}})});
+(function page(n){if(n>60)return;var m=new Image(),t=["books/"+n+".jpg","books/page ("+n+").jpg"],k=0;m.onload=function(){$("pages").appendChild(m);page(n+1)};m.onerror=function(){if(++k<t.length)m.src=t[k]};m.src=t[0]})(1);
 $("poetry").innerHTML='<h2>شاعری و کلام</h2>'+(kalam.map(function(k,i){return '<a class="box" href="#kalam-'+i+'">'+k.title+'</a>'}).join("")||'<div class="box">کلام جلد شامل کیا جائے گا</div>');
-var ph=$("photos"),sel='<select class="in" id="pc"><option>تمام تصاویر</option>';for(var c in cats)if(cats[c].length)sel+='<option>'+c+'</option>';ph.querySelector("h2").insertAdjacentHTML("afterend",sel+'</select>');
-$("pc").onchange=function(){var c=cats[this.value];ph.querySelectorAll("#gallery img").forEach(function(m){var n=+decodeURI(m.src).match(/\((\d+)\)/)[1];m.style.display=!c||c.includes(n)?"":"none"})};
 var fresh=books.map(function(b,i){return b.isNew?card(i):""}).join("");
-document.querySelector("#home .wrap").insertAdjacentHTML("beforeend",'<h2>نمایاں کتابیں</h2><div class="g">'+[0,1,2,4].map(card).join("")+'</div>'+(fresh?'<h2>نئی اشاعتیں</h2><div class="g">'+fresh+'</div>':'')+
+document.querySelector("#home .wrap").insertAdjacentHTML("beforeend",'<h2>نمایاں کتابیں</h2><div class="g">'+[4].map(card).join("")+'</div>'+(fresh?'<h2>نئی اشاعتیں</h2><div class="g">'+fresh+'</div>':'')+
 '<div class="box"><h3>YouTube</h3><a class="b" target="_blank" href="https://youtube.com/@aaqibqadririzwi">Subscribe کریں</a></div><div class="box"><h3>TikTok</h3><p>20,000 سے زائد فالوورز</p><a class="b" target="_blank" href="https://www.tiktok.com/@razvimediachannel">Follow کریں</a></div><a class="b" href="#tribute">خراجِ تحسین</a>');
 var m=$("menu");m.setAttribute("translate","no");m.insertAdjacentHTML("beforeend",'<a href="#tribute">Tribute</a><a href="#contact">Contact</a>');
 document.querySelector("footer").id="contact";
@@ -220,9 +220,9 @@ document.querySelectorAll(".page").forEach(function(x){x.classList.toggle("show"
 if(h=="contact")$("contact").scrollIntoView();else scrollTo(0,0)};
 onhashchange=window.show;window.show();
 var g=$("big"),im=g.querySelector("img"),set=[],at=0,z=1;
-function pic(){z=1;im.style.transform="";im.src=$("dl").href=set[at].src}
+function pic(){im.src=set[at].src}
 document.addEventListener("click",function(e){var t=e.target;if(t.matches("#gallery img,#pages img")){set=[].filter.call(t.parentNode.children,function(x){return x.style.display!="none"});at=set.indexOf(t);g.style.display="block";pic()}
-var a=t.dataset.a;if(!a)return;if(a=="x")g.style.display="none";else if(a=="next"||a=="prev"){at=(at+(a=="next"?1:set.length-1))%set.length;pic()}else{z=Math.max(1,z+(a=="zi"?.5:-.5));im.style.transform="scale("+z+")";im.style.transformOrigin="top"}});
+var a=t.dataset.a;if(!a){if(t==g)g.style.display="none";return}at=(at+(a=="next"?1:set.length-1))%set.length;pic()});
 var doc,pg,sc;
 function draw(){doc.getPage(pg).then(function(p){var v=p.getViewport({scale:1}),w=p.getViewport({scale:(innerWidth-20)/v.width*sc}),c=document.createElement("canvas");c.width=w.width;c.height=w.height;$("pv").replaceChildren(c);p.render({canvasContext:c.getContext("2d"),viewport:w})})}
 window.readPdf=function(i){var u=books[i].pdf;$("rd").style.display="block";doc=null;$("pv").textContent="کھل رہی ہے…";
@@ -233,25 +233,14 @@ pdfjsLib.getDocument({url:u,isEvalSupported:false}).promise.then(function(d){doc
 $("pn").onclick=function(){if(doc&&pg<doc.numPages){pg++;draw()}};$("pp").onclick=function(){if(doc&&pg>1){pg--;draw()}};
 $("pi").onclick=function(){if(doc){sc+=.25;draw()}};$("po").onclick=function(){if(doc&&sc>.5){sc-=.25;draw()}};
 $("pf").onclick=function(){if($("rd").requestFullscreen)$("rd").requestFullscreen()};$("px").onclick=function(){$("rd").style.display="none"};
-</script><style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
-</style>
-<script>
-books[3].name = "ہر سانس عبادت";
-books[4].name = "سیادت بنی ہاشم";
-books[4].price = "1260";
-$("pdf").innerHTML = '<h2>پی ڈی ایف کتابیں</h2><div class="g">' + [0,1,2,3].map(card).join("") + '</div>';
-document.querySelector("#home .wrap .g").innerHTML = card(4);
-function saleList() {
-  var q = $("s").value, f = $("f").value;
-  $("list").innerHTML = books.map(function (b, i) {
-    var kind = f == "pdf" ? b.pdf : !b.pdf;
-    return b.name.includes(q) && kind ? card(i) : "";
-  }).join("");
-}
-$("s").oninput = $("f").onchange = saleList;
-saleList();
-window.show();
 </script>
+<style>#gallery,#pages{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important}#gallery img,#pages img{height:180px!important;border:3px solid #fff;box-shadow:0 2px 8px #0003}</style>
+<style>
+#big img{position:absolute;inset:0;margin:auto;max-width:92%;max-height:90%}
+.nv{position:absolute;top:45%;width:48px;height:60px;font-size:36px;line-height:1;background:#000a;color:#fff;border:0;border-radius:8px}
+.bk{width:130px;height:185px;margin:14px auto;display:flex;flex-direction:column;justify-content:space-between;padding:22px 10px 12px;color:#f6e2a0;border-radius:4px 10px 10px 4px;border-left:10px solid #0005;box-shadow:inset 0 0 0 5px #0000,inset 0 0 0 7px #e8cc7a88,7px 7px 0 -2px #eee6cf,12px 14px 18px #0005;transform:perspective(600px) rotateY(-14deg);font-family:'Noto Nastaliq Urdu',serif}
+.bk span{font-size:19px;font-weight:700;line-height:2.3}.bk small{font-size:11px}
+.c0{background:linear-gradient(135deg,#123456,#2b5c86)}.c1{background:linear-gradient(135deg,#064e3b,#12805c)}.c2{background:linear-gradient(135deg,#5b1026,#9b2948)}.c3{background:linear-gradient(135deg,#3b2063,#6d43a0)}
+</style>
 </body>
 </html>
