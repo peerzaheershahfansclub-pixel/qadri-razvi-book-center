@@ -183,7 +183,7 @@ B("سیادت بنی ہاشم","","data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
 books[5].price="1250";books[6].price="1560";books[7].price="700";
 var PDFS=[0,1,2,3,4],SALE=[5,6,7];
 function cover(i){var b=books[i];return b.cover?'<img loading="lazy" src="'+b.cover+'" alt="'+b.name+'">':'<div class="bk c'+i+'"><span>'+b.name+'</span><small>پیر ظہیر شاہ ہاشمی</small></div>'}
-var kalam=[ /* {title:"عنوان",text:`کلام`}, */ ];
+var kalam=[{title:"کلام",text:'<a href="kalam/kalam.pdf" target="_blank">کلام کی پی ڈی ایف پڑھیں</a>'},/* {title:"عنوان",text:`کلام`}, */ ];
 /* تصویر نمبر لکھیں، مثلاً "خطابات":[3,4] */
 var cats={"خطابات":[],"جلسے":[],"محافل":[],"یادگار لمحات":[]};
 var WA="923477878403",$=function(i){return document.getElementById(i)},main=document.createElement("div");
